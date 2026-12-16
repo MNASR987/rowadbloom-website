@@ -12,14 +12,22 @@ const t = ar ? {
   text: 'مركز اختبارات معتمد من Pearson Edexcel وOxfordAQA وCambridge. التسجيل مفتوح لطلاب جميع المدارس وطلاب التعليم المنزلي، إلكترونيًا في نحو 10 دقائق.',
   cta: 'سجّل الآن',
   centre: 'رقم المركز',
+  boys: 'بنين',
+  girls: 'بنات',
 } : {
   eyebrow: 'IG Test Centre · May / June 2027',
   title: 'Register for International GCSE, AS and A Level exams',
   text: 'An approved exams centre for Pearson Edexcel, OxfordAQA and Cambridge. Open to students from any school and home-schooled students. Register online in about 10 minutes.',
   cta: 'Register now',
   centre: 'Centre no.',
+  boys: 'Boys',
+  girls: 'Girls',
 };
-const boards = [['Pearson Edexcel', '98732'], ['OxfordAQA', '97143'], ['Cambridge', 'SA125 / SX125']];
+const boards: [string, [string, string][]][] = [
+  ['Pearson Edexcel', [[t.centre, '98732']]],
+  ['OxfordAQA', [[t.centre, '97143']]],
+  ['Cambridge', [[t.boys, 'SA125'], [t.girls, 'SX125']]],
+];
 ---
 <section class="exams" id="ig-exams" aria-labelledby="exams-h">
   <div class="container inner">
@@ -31,7 +39,7 @@ const boards = [['Pearson Edexcel', '98732'], ['OxfordAQA', '97143'], ['Cambridg
     </div>
     <ul class="boards" role="list">
       {boards.map(([name, no]) => (
-        <li><span class="bn" dir="ltr">{name}</span><span class="no"><small>{t.centre}</small> <b dir="ltr">{no}</b></span></li>
+        <li><span class="bn" dir="ltr">{name}</span><span class="nos">{no.map(([label, value]) => <span class="no"><small>{label}</small> <b dir="ltr">{value}</b></span>)}</span></li>
       ))}
     </ul>
   </div>
@@ -48,6 +56,7 @@ const boards = [['Pearson Edexcel', '98732'], ['OxfordAQA', '97143'], ['Cambridg
   .boards { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
   .boards li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius, 14px); padding: 1rem 1.2rem; }
   .bn { font: 600 1.2rem/1.2 var(--font-heading); }
+  .nos { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; }
   .no { background: #fff; color: var(--c-primary); border-radius: 10px; padding: .35rem .75rem; white-space: nowrap; }
   .no small { color: var(--c-text-muted); font-size: .75rem; }
 </style>
