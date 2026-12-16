@@ -4,6 +4,7 @@ nav:
   - { label: "Learning", href: "/learning/" }
   - { label: "Student Life", href: "/student-life/" }
   - { label: "Admissions", href: "/admissions/" }
+  - { label: "IG Exams", href: "https://rb-exams-portal.pages.dev/" }
   - { label: "Parents", href: "/parents/" }
   - { label: "News & Events", href: "/news/" }
   - { label: "Contact", href: "/contact/" }

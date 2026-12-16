@@ -1,0 +1,53 @@
+---
+// IG Test Centre band: sends visitors to the exams registration portal.
+// To change the portal address, edit `examsPortal` in content/settings.yaml.
+import { settings, type Lang } from '../lib/content';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const url: string = (settings as any).links?.examsPortal || 'https://rb-exams-portal.pages.dev/';
+const ar = lang === 'ar';
+const t = ar ? {
+  eyebrow: 'مركز اختبارات IG · مايو / يونيو 2027',
+  title: 'سجّل في اختبارات IGCSE وAS وA Level',
+  text: 'مركز اختبارات معتمد من Pearson Edexcel وOxfordAQA وCambridge. التسجيل مفتوح لطلاب جميع المدارس وطلاب التعليم المنزلي، إلكترونيًا في نحو 10 دقائق.',
+  cta: 'سجّل الآن',
+  centre: 'رقم المركز',
+} : {
+  eyebrow: 'IG Test Centre · May / June 2027',
+  title: 'Register for International GCSE, AS and A Level exams',
+  text: 'An approved exams centre for Pearson Edexcel, OxfordAQA and Cambridge. Open to students from any school and home-schooled students. Register online in about 10 minutes.',
+  cta: 'Register now',
+  centre: 'Centre no.',
+};
+const boards = [['Pearson Edexcel', '98732'], ['OxfordAQA', '97143'], ['Cambridge', 'SX125']];
+---
+<section class="exams" id="ig-exams" aria-labelledby="exams-h">
+  <div class="container inner">
+    <div class="copy">
+      <p class="eb"><span class="dot" aria-hidden="true"></span>{t.eyebrow}</p>
+      <h2 id="exams-h">{t.title}</h2>
+      <p class="lead">{t.text}</p>
+      <a class="btn btn--gold" href={url} target="_blank" rel="noopener">{t.cta}</a>
+    </div>
+    <ul class="boards" role="list">
+      {boards.map(([name, no]) => (
+        <li><span class="bn" dir="ltr">{name}</span><span class="no"><small>{t.centre}</small> <b dir="ltr">{no}</b></span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .exams { background: linear-gradient(135deg, var(--c-primary-deep), var(--c-primary) 60%, #2A4A86); color: #fff; padding-block: clamp(3rem, 7vw, 4.5rem); }
+  .inner { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 900px) { .inner { grid-template-columns: 1.3fr 1fr; } }
+  .eb { display: inline-flex; align-items: center; gap: .5rem; font: 700 .78rem/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: #BFE2F7; margin: 0 0 .9rem; }
+  :global([dir='rtl']) .eb { letter-spacing: 0; font-size: .9rem; }
+  .dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: #5BE08F; box-shadow: 0 0 0 4px rgba(91,224,143,.25); }
+  h2 { color: #fff; margin: 0 0 .8rem; }
+  .lead { color: #D6E2F2; font-size: 1.1rem; max-width: 36rem; margin: 0 0 1.5rem; }
+  .boards { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+  .boards li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius, 14px); padding: 1rem 1.2rem; }
+  .bn { font: 600 1.2rem/1.2 var(--font-heading); }
+  .no { background: #fff; color: var(--c-primary); border-radius: 10px; padding: .35rem .75rem; white-space: nowrap; }
+  .no small { color: var(--c-text-muted); font-size: .75rem; }
+</style>

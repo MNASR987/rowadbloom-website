@@ -5,6 +5,7 @@ import Rich from '../components/Rich.astro';
 import Icon from '../components/Icon.astro';
 import SubNav from '../components/SubNav.astro';
 import Offers from '../components/Offers.astro';
+import ExamsBand from '../components/ExamsBand.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import { getPage, type Lang, tr } from '../lib/content';
 import { phone, email, telLink, mailLink, whatsappLink } from '../lib/contact';
@@ -81,6 +82,8 @@ const subnav = [
     </div>
   </section>
   )}
+
+  <ExamsBand lang={lang} />
 
   <Offers title={p.offers.title} intro={p.offers.intro} />
 

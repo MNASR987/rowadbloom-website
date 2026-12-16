@@ -10,6 +10,7 @@ import VideoEmbed from '../components/VideoEmbed.astro';
 import Offers from '../components/Offers.astro';
 import NewsCard from '../components/NewsCard.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ExamsBand from '../components/ExamsBand.astro';
 import { getPage, settings, type Lang, tr } from '../lib/content';
 import { href } from '../lib/paths';
 import { real } from '../lib/text';
@@ -37,6 +38,8 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
       </ul>
     </div>
   </section>
+
+  <ExamsBand lang={lang} />
 
   <section class="section" aria-labelledby="why">
     <div class="container">

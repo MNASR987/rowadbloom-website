@@ -86,8 +86,8 @@ const isActive = (p: string) => current.endsWith(p.replace(/\/$/, ''));
   .bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-block-size: 76px; }
   .brand { text-decoration: none; flex-shrink: 0; }
   .desktop-nav { display: none; }
-  .desktop-nav ul { display: flex; gap: clamp(.9rem, 1.6vw, 1.8rem); list-style: none; padding: 0; }
-  .desktop-nav a { text-decoration: none; font-weight: 500; font-size: .95rem; color: var(--c-text); padding-block: .5rem; border-block-end: 2px solid transparent; }
+  .desktop-nav ul { display: flex; gap: clamp(.7rem, 1.15vw, 1.6rem); list-style: none; padding: 0; }
+  .desktop-nav a { white-space: nowrap; text-decoration: none; font-weight: 500; font-size: .93rem; color: var(--c-text); padding-block: .5rem; border-block-end: 2px solid transparent; }
   .desktop-nav a:hover, .desktop-nav a[aria-current='page'] { color: var(--c-primary); border-color: var(--c-accent); }
   .actions { display: flex; align-items: center; gap: .6rem; }
   .tour { display: none; }
@@ -103,6 +103,7 @@ const isActive = (p: string) => current.endsWith(p.replace(/\/$/, ''));
   @media (max-width: 420px) { .actions .btn--gold { padding-inline: .9rem; } .menu-btn { inline-size: 42px; block-size: 42px; } }
   @media (min-width: 640px) { .tour { display: inline-flex; } }
   @media (min-width: 1180px) { .desktop-nav { display: block; } .menu-btn[data-menu-open] { display: none; } }
+  @media (min-width: 1180px) and (max-width: 1299px) { .tour { display: none; } }
 
   .mobile-menu { position: fixed; inset: 0; z-index: 60; background: var(--c-primary-deep); color: #fff; overflow-y: auto; }
   .mm-inner { min-block-size: 100%; display: flex; flex-direction: column; gap: 2rem; padding-block: 1rem 2.5rem; }

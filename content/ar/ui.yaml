@@ -4,6 +4,7 @@ nav:
   - { label: "التعلّم", href: "/learning/" }
   - { label: "الحياة المدرسية", href: "/student-life/" }
   - { label: "القبول والتسجيل", href: "/admissions/" }
+  - { label: "اختبارات IG", href: "https://rb-exams-portal.pages.dev/" }
   - { label: "أولياء الأمور", href: "/parents/" }
   - { label: "الأخبار والفعاليات", href: "/news/" }
   - { label: "اتصل بنا", href: "/contact/" }
