@@ -25,7 +25,7 @@ contact:
   mapLink: "https://maps.app.goo.gl/KCv8njjEngA93Xp26"   # Google Maps → Share → Copy link
 
 links:
-  examsPortal: "https://rb-exams-portal.pages.dev/"   # IG exams registration portal (change to https://igexams.rowadbloum.edu.sa/ once that address is live)
+  examsPortal: "https://exams.rowadbloum.edu.sa/"   # IG exams registration portal (the school address; https://rb-exams-portal.pages.dev/ also works)
   parentPortal: ""     # link to the parent portal
   careersEmail: "info@rowadbloum.edu.sa"     # where CVs are sent
   virtualTourEmbedUrl: ""   # YouTube/Vimeo embed link or 360° tour link
