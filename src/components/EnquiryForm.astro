@@ -14,7 +14,9 @@ const endpoint = settings.forms?.enquiryEndpoint ?? '';
 const grades = ['KG1', 'KG2', 'KG3', ...Array.from({ length: 12 }, (_, i) => `Grade ${i + 1}`)];
 // What the visitor sees; the value sent to the school stays in English.
 const gradeLabel = (g: string) => (lang === 'ar' ? g.replace('Grade', 'الصف') : g);
-const thisYear = new Date().getFullYear();
+// The academic year starts in August: until June, the current year is still last year's start.
+const now = new Date();
+const thisYear = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
 const years = [`${thisYear}–${thisYear + 1}`, `${thisYear + 1}–${thisYear + 2}`];
 ---
 {msForm ? (
